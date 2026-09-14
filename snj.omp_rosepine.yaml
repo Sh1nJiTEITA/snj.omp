@@ -1,50 +1,24 @@
 ---
-$schema: https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+console_title_template: '{{ .Folder }}'
+version: 3
+final_space: false
+
 blocks:
-  # - alignment: left
-  #   segments: 
-  #     - background: '#c4a7e7' # Iris
-  #       foreground: '#191724' # Base
-  #       leading_diamond: 
-  #       style: diamond
-  #       template:  {{ .Name }}
-  #       trailing_diamond: <transparent,#c4a7e7></>
-  #       type: shell
-  #     - background: '#26233a' # Overlay
-  #       foreground: '#f6c177' # Gold
-  #       leading_diamond: 
-  #       properties:
-  #         style: roundrock
-  #         threshold: 0
-  #       style: diamond
-  #       template: ' {{ .FormattedMs }} '
-  #       trailing_diamond: 
-  #       type: executiontime
-  #   type: prompt
   - alignment: left
-    # newline: true
     segments:
       - foreground: '#6e6a86'   # Muted
         style: plain
         template: ╭─
         type: text
-      - foreground: '#908caa'   # Subtle
-        properties:
-          time_format: 15:04
-        style: plain
-        template: ' <#c4a7e7></> | {{ .CurrentDate | date .Format }} |' # Gold icon
-        type: time
       - foreground: '#eb6f92'   # Love
         style: plain
         template: '  '
         type: root
+      
       - foreground: '#9ccfd8'   # Foam
+        max_depth: 5
         properties:
-          folder_icon: ' '
-          folder_separator_icon: '  '
-          home_icon: ' '
-        style: plain
-        template: ' {{ .Path }} '
+          style: 'full'
         type: path
     type: prompt
   - alignment: left
@@ -56,10 +30,4 @@ blocks:
         template: '<#6e6a86>╰─</> <#c4a7e7>$</> ' # Muted line, Iris prompt
         type: status
     type: prompt
-console_title_template: '{{ .Folder }}'
-transient_prompt:
-  background: transparent
-  foreground: '#c4a7e7'         # Iris
-  template: ' '
-version: 3
-final_space: false
+

@@ -1,0 +1,32 @@
+---
+console_title_template: '{{ .Folder }}'
+version: 3
+final_space: false
+
+blocks:
+  - alignment: left
+    segments:
+      - foreground: '#9893a5'   # Muted
+        style: plain
+        template: ╭─
+        type: text
+      - foreground: '#b4637a'   # Love
+        style: plain
+        template: '  '
+        type: root
+      
+      - foreground: '#56949f'   # Foam
+        max_depth: 5
+        properties:
+          style: 'full'
+        type: path
+    type: prompt
+  - alignment: left
+    newline: true
+    segments:
+      - properties:
+          always_enabled: true
+        style: plain
+        template: '<#9893a5>╰─</> <#907aa9>$</> ' # Muted line, Iris prompt
+        type: status
+    type: prompt
